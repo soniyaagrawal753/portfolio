@@ -1,0 +1,1200 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b4a">
+
+    <title th:text="${name} + ' | ' + ${headline}">Soniya Agrawal | Software Developer — Aspiring AI Engineer</title>
+
+    <meta name="description"
+          content="Portfolio of Soniya Agrawal — Final-year CS undergraduate, Software Developer, and Aspiring AI Engineer building AI-powered applications, LLM integrations, and workflow automation with Python, FastAPI, LangGraph, and MCP.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" aria-label="Soniya Agrawal home">
+        <span class="brand-avatar-wrap">
+            <img th:src="@{/images/soniya-profile.jpg}"
+                 alt="Soniya Agrawal profile picture"
+                 class="brand-avatar">
+            <span class="brand-online-dot" aria-hidden="true"></span>
+        </span>
+        <span class="brand-name" th:text="${name}">Soniya Agrawal</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Tech Stack</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#volunteering" class="nav-link">Community</a>
+        <a href="#certifications" class="nav-link">Certificates</a>
+    </nav>
+
+    <a class="header-cta magnetic" href="#contact">
+        Let's talk <span aria-hidden="true">↗</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button"
+            aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<main>
+
+    <!-- ================= 1. HERO SECTION (WITH MOVING 3D AVATAR) ================= -->
+    <section class="hero" id="home">
+        <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+        <!-- Decorative bright ambient blobs -->
+        <div class="hero-blob blob-1" aria-hidden="true"></div>
+        <div class="hero-blob blob-2" aria-hidden="true"></div>
+        <div class="hero-blob blob-3" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+            <!-- LEFT: NAME & SHORT DESCRIPTION -->
+            <div class="hero-copy">
+                <div class="hero-badge hero-anim">
+                    <span class="status-dot"></span>
+                    <span>SOFTWARE DEVELOPER · ASPIRING AI ENGINEER</span>
+                </div>
+
+                <h1 class="hero-title hero-anim">
+                    <span class="hero-hi">Hi, I'm</span>
+                    <span class="hero-name" th:text="${firstName}">Soniya</span>
+                    <span class="hero-lastname" th:text="${lastName} + '.'">Agrawal.</span>
+                </h1>
+
+                <p class="hero-tagline hero-anim">
+                    Engineering <em>reliable software</em>, clean APIs, and workflow automation.
+                </p>
+
+                <p class="hero-description hero-anim">
+                    Final-year Computer Science student focused on backend development,
+                    LLM integrations, and multi-agent systems that turn complex ideas
+                    into practical, dependable tools.
+                </p>
+
+                <div class="hero-actions hero-anim">
+                    <a href="#projects" class="btn btn-primary magnetic">
+                        View Projects <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="#about" class="btn btn-outline magnetic">
+                        About Me <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <div class="hero-meta-strip hero-anim">
+                    <span th:text="${location}">Indore, MP</span>
+                    <i class="meta-sep">•</i>
+                    <span class="meta-live">Open to Opportunities</span>
+                    <i class="meta-sep">•</i>
+                    <span>B.Tech CSE '27</span>
+                </div>
+
+                <div class="hero-socials hero-anim">
+                    <a href="https://github.com/soniyaagrawal753" target="_blank" rel="noopener noreferrer">
+                        GitHub <span>↗</span>
+                    </a>
+                    <a href="https://linkedin.com/in/soniya-agrawal" target="_blank" rel="noopener noreferrer">
+                        LinkedIn <span>↗</span>
+                    </a>
+                    <a th:href="'mailto:' + ${email}">
+                        Email <span>↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: MOVING INTERACTIVE 3D AVATAR -->
+            <div class="hero-avatar-stage" id="heroAvatarStage">
+                <div class="stage-ring ring-outer" aria-hidden="true"></div>
+                <div class="stage-ring ring-inner" aria-hidden="true"></div>
+                <div class="stage-glow" aria-hidden="true"></div>
+
+                <!-- Floating Orbit Tech Stickers -->
+                <div class="float-chip chip-java" aria-hidden="true">
+                    <span class="chip-dot dot-gold"></span> LangGraph · Agents
+                </div>
+                <div class="float-chip chip-ai" aria-hidden="true">
+                    <span class="chip-dot dot-teal"></span> Gemini API · MCP
+                </div>
+                <div class="float-chip chip-python" aria-hidden="true">
+                    <span class="chip-dot dot-pink"></span> Python · FastAPI
+                </div>
+
+                <!-- Speech Bubble above/beside avatar -->
+                <div class="speech-bubble" id="speechBubble" role="status" aria-live="polite">
+                    <div class="bubble-header">
+                        <span class="bubble-dot"></span>
+                        <span class="bubble-name">SONIYA.AVATAR</span>
+                        <span class="bubble-state" id="bubbleState">READY</span>
+                    </div>
+                    <p class="bubble-text" id="avatarMessage">
+                        Hey there! 👋 Click <strong>Hear My Intro</strong> and I'll introduce myself!
+                    </p>
+                    <div class="bubble-tail" aria-hidden="true"></div>
+                </div>
+
+                <!-- Moving 3D Character -->
+                <div class="avatar-parallax" id="avatarParallax">
+                    <div class="avatar-ripple" id="avatarRipple" aria-hidden="true"></div>
+                    <div class="avatar-motion" id="avatarMotion">
+                        <img th:src="@{/images/avatar-soniya.png}"
+                             alt="Animated 3D avatar of Soniya Agrawal waving with a laptop"
+                             class="avatar-img"
+                             id="avatarImg">
+                    </div>
+                    <div class="avatar-shadow" aria-hidden="true"></div>
+                </div>
+
+                <!-- Interactive Voice Intro Bar -->
+                <div class="voice-console">
+                    <button id="voiceBtn" type="button" class="voice-trigger magnetic" aria-pressed="false">
+                        <span class="voice-icon" id="voiceIcon" aria-hidden="true">▶</span>
+                        <span id="voiceText">Hear My Intro</span>
+                    </button>
+                    <button id="replayBtn" type="button" class="voice-replay" title="Replay introduction" aria-label="Replay introduction" hidden>
+                        ↻
+                    </button>
+                    <div class="voice-bars" id="voiceBars" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+            <span class="scroll-line"></span>
+            SCROLL TO DISCOVER
+        </a>
+    </section>
+
+
+    <!-- ================= 2. ABOUT ME (REAL IMAGE + COMPLETE INTRO & EDUCATION) ================= -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-kicker kicker-coral reveal">
+                <span class="kicker-num">01</span>
+                <span class="kicker-line" aria-hidden="true"></span>
+                <span class="kicker-label">About Me</span>
+            </div>
+
+            <div class="about-grid">
+                <!-- LEFT: REAL PHOTO SHOWCASE -->
+                <div class="about-photo-col reveal">
+                    <div class="photo-card-wrap">
+                        <div class="photo-accent-card accent-teal" aria-hidden="true"></div>
+                        <div class="photo-accent-card accent-gold" aria-hidden="true"></div>
+
+                        <div class="photo-frame">
+                            <img th:src="@{/images/soniya.jpg}"
+                                 alt="Real photograph of Soniya Agrawal on campus at SVVV Indore"
+                                 class="real-photo"
+                                 loading="lazy">
+                            <div class="photo-caption">
+                                <span class="caption-dot"></span>
+                                Soniya Agrawal · SVVV Campus, Indore
+                            </div>
+                        </div>
+
+                        <div class="photo-stat-badge badge-cgpa">
+                            <strong>SVVV</strong>
+                            <span>Indore, MP</span>
+                        </div>
+
+                        <div class="photo-stat-badge badge-role">
+                            <strong>CSE</strong>
+                            <span>Class of '27</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: COMPLETE INTRODUCTION -->
+                <div class="about-content reveal">
+                    <h2 class="section-title">
+                        Driven by AI. Grounded in <em>real solutions.</em>
+                    </h2>
+
+                    <p class="about-lead">
+                        I'm <strong>Soniya Agrawal</strong>, a final-year Computer Science undergraduate
+                        at <strong>Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore</strong> with a
+                        strong foundation in Artificial Intelligence.
+                    </p>
+
+                    <p class="about-body">
+                        I am experienced in developing <strong>AI-powered applications</strong>, integrating
+                        <strong>LLM APIs</strong>, building <strong>workflow automation solutions</strong>,
+                        and working with <strong>Python, FastAPI, LangChain, LangGraph, and MCP</strong>.
+                        I am skilled in problem-solving, technical research, and designing practical
+                        solutions to real-world challenges.
+                    </p>
+
+                    <p class="about-body">
+                        With strong analytical, communication, and collaborative skills, I love exploring
+                        emerging AI technologies — and actively contribute as a <strong>Campus Placement
+                        Volunteer</strong>, <strong>PyData Community Indore</strong> volunteer, and
+                        <strong>CNCF Community Volunteer</strong>.
+                    </p>
+
+                    <!-- Complete Education Timeline from Resume -->
+                    <div class="edu-block">
+                        <span class="edu-heading">EDUCATION</span>
+                        <div class="edu-list">
+                            <div class="edu-item edu-primary">
+                                <div class="edu-main">
+                                    <strong>Shri Vaishnav Vidyapeeth Vishwavidyalaya</strong>
+                                    <span>B.Tech in Computer Science &amp; Engineering · <b>CGPA: 9.50/10</b></span>
+                                </div>
+                                <div class="edu-side">
+                                    <b>2027</b>
+                                    <small>Indore, MP</small>
+                                </div>
+                            </div>
+
+                            <div class="edu-item edu-teal">
+                                <div class="edu-main">
+                                    <strong>Madhya Pradesh Board</strong>
+                                    <span>Higher Secondary (Class XII) · <b>77.6%</b></span>
+                                </div>
+                                <div class="edu-side">
+                                    <b>2023</b>
+                                    <small>Harda, MP</small>
+                                </div>
+                            </div>
+
+                            <div class="edu-item edu-gold">
+                                <div class="edu-main">
+                                    <strong>Central Board of Secondary Education (CBSE)</strong>
+                                    <span>Secondary School (Class X) · <b>81%</b></span>
+                                </div>
+                                <div class="edu-side">
+                                    <b>2021</b>
+                                    <small>Harda, MP</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-tags">
+                        <span>🤖 Multi-Agent AI</span>
+                        <span>⚡ FastAPI &amp; LLMs</span>
+                        <span>📄 Technical Researcher</span>
+                        <span>💙 Community Volunteer</span>
+                    </div>
+
+                    <div class="about-actions">
+                        <a href="#contact" class="btn btn-primary magnetic">
+                            Let's build something together <span aria-hidden="true">↗</span>
+                        </a>
+                        <a href="#certifications" class="btn btn-text">
+                            View my certificates →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 3. CORE SKILLS / TECH STACK ================= -->
+    <section class="section skills-section" id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-kicker kicker-teal">
+                        <span class="kicker-num">02</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-label">Tech Stack</span>
+                    </div>
+                    <h2 class="section-title">
+                        My favorite <em>building blocks.</em>
+                    </h2>
+                </div>
+                <p class="section-subtitle">
+                    Organized directly across languages, frameworks, AI &amp; automation,
+                    web fundamentals, and developer tools from my resume.
+                </p>
+            </div>
+
+            <!-- Interactive Category Filters matching Resume -->
+            <div class="skill-filters reveal" role="tablist" aria-label="Filter tech stack by category">
+                <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Skills</button>
+                <button type="button" class="filter-btn" data-filter="languages" role="tab" aria-selected="false">Languages</button>
+                <button type="button" class="filter-btn" data-filter="frameworks" role="tab" aria-selected="false">Frameworks &amp; APIs</button>
+                <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Automation</button>
+                <button type="button" class="filter-btn" data-filter="web-tools" role="tab" aria-selected="false">Web &amp; Tools</button>
+            </div>
+
+            <!-- Colorful Animated Tech Cards -->
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Languages: C, Python, Java, SQL -->
+                <article class="skill-card theme-gold reveal" data-category="languages">
+                    <div class="skill-icon">🐍</div>
+                    <div class="skill-info">
+                        <h3>Python</h3>
+                        <p>Primary language for AI apps, LLM APIs, FastAPI &amp; automation</p>
+                    </div>
+                    <span class="skill-badge">Language</span>
+                </article>
+
+                <article class="skill-card theme-coral reveal" data-category="languages">
+                    <div class="skill-icon">☕</div>
+                    <div class="skill-info">
+                        <h3>Java</h3>
+                        <p>Object-oriented programming, backend logic &amp; Spring Boot</p>
+                    </div>
+                    <span class="skill-badge">Language</span>
+                </article>
+
+                <article class="skill-card theme-sky reveal" data-category="languages">
+                    <div class="skill-icon">🗄️</div>
+                    <div class="skill-info">
+                        <h3>SQL</h3>
+                        <p>Relational database design, querying &amp; data management</p>
+                    </div>
+                    <span class="skill-badge">Language</span>
+                </article>
+
+                <article class="skill-card theme-indigo reveal" data-category="languages">
+                    <div class="skill-icon">💻</div>
+                    <div class="skill-info">
+                        <h3>C</h3>
+                        <p>Core programming fundamentals &amp; algorithmic problem-solving</p>
+                    </div>
+                    <span class="skill-badge">Language</span>
+                </article>
+
+                <!-- Frameworks & APIs: FastAPI, Gradio, REST APIs, LangChain, LangGraph -->
+                <article class="skill-card theme-emerald reveal" data-category="frameworks">
+                    <div class="skill-icon">⚡</div>
+                    <div class="skill-info">
+                        <h3>FastAPI &amp; Uvicorn</h3>
+                        <p>Fast asynchronous Python APIs serving AI &amp; video workflows</p>
+                    </div>
+                    <span class="skill-badge">Framework</span>
+                </article>
+
+                <article class="skill-card theme-violet reveal" data-category="frameworks">
+                    <div class="skill-icon">🦜</div>
+                    <div class="skill-info">
+                        <h3>LangChain &amp; LangGraph</h3>
+                        <p>Stateful multi-agent orchestration &amp; conditional workflows</p>
+                    </div>
+                    <span class="skill-badge">Framework</span>
+                </article>
+
+                <article class="skill-card theme-orange reveal" data-category="frameworks">
+                    <div class="skill-icon">🎛️</div>
+                    <div class="skill-info">
+                        <h3>Gradio</h3>
+                        <p>Interactive web UIs for multimodal AI &amp; video interpretation</p>
+                    </div>
+                    <span class="skill-badge">Framework</span>
+                </article>
+
+                <article class="skill-card theme-teal reveal" data-category="frameworks">
+                    <div class="skill-icon">🌐</div>
+                    <div class="skill-info">
+                        <h3>REST &amp; Gemini APIs</h3>
+                        <p>Google Workspace APIs, LLM integrations &amp; Pytest automation</p>
+                    </div>
+                    <span class="skill-badge">APIs</span>
+                </article>
+
+                <!-- AI & Automation: AI Agents, MCP, Workflow Automation -->
+                <article class="skill-card theme-pink reveal" data-category="ai">
+                    <div class="skill-icon">🤖</div>
+                    <div class="skill-info">
+                        <h3>AI Agents</h3>
+                        <p>Specialized agents for testing, analysis &amp; task execution</p>
+                    </div>
+                    <span class="skill-badge">AI</span>
+                </article>
+
+                <article class="skill-card theme-indigo reveal" data-category="ai">
+                    <div class="skill-icon">🔗</div>
+                    <div class="skill-info">
+                        <h3>MCP</h3>
+                        <p>Model Context Protocol connecting AI agents to external tools</p>
+                    </div>
+                    <span class="skill-badge">Protocol</span>
+                </article>
+
+                <article class="skill-card theme-coral reveal" data-category="ai">
+                    <div class="skill-icon">⚙️</div>
+                    <div class="skill-info">
+                        <h3>Workflow Automation</h3>
+                        <p>ViaSocket, Google Forms/Sheets/Gmail automated pipelines</p>
+                    </div>
+                    <span class="skill-badge">Automation</span>
+                </article>
+
+                <!-- Web Technologies & Developer Tools -->
+                <article class="skill-card theme-teal reveal" data-category="web-tools">
+                    <div class="skill-icon">🎨</div>
+                    <div class="skill-info">
+                        <h3>HTML &amp; CSS</h3>
+                        <p>Clean semantic structure, responsive layouts &amp; UI styling</p>
+                    </div>
+                    <span class="skill-badge">Web</span>
+                </article>
+
+                <article class="skill-card theme-violet reveal" data-category="web-tools">
+                    <div class="skill-icon">🔀</div>
+                    <div class="skill-info">
+                        <h3>Git &amp; GitHub</h3>
+                        <p>Source control, collaboration &amp; versioned project delivery</p>
+                    </div>
+                    <span class="skill-badge">Tools</span>
+                </article>
+
+                <article class="skill-card theme-gold reveal" data-category="web-tools">
+                    <div class="skill-icon">🧰</div>
+                    <div class="skill-info">
+                        <h3>Developer IDEs</h3>
+                        <p>VS Code, PyCharm &amp; Jupyter Notebook for rapid dev</p>
+                    </div>
+                    <span class="skill-badge">Tools</span>
+                </article>
+
+                <article class="skill-card theme-sky reveal" data-category="web-tools">
+                    <div class="skill-icon">🔌</div>
+                    <div class="skill-info">
+                        <h3>ViaSocket</h3>
+                        <p>Connecting services &amp; automating end-to-end communication</p>
+                    </div>
+                    <span class="skill-badge">Tools</span>
+                </article>
+
+                <article class="skill-card theme-emerald reveal" data-category="web-tools">
+                    <div class="skill-icon">📝</div>
+                    <div class="skill-info">
+                        <h3>Overleaf</h3>
+                        <p>LaTeX technical research writing &amp; conference papers</p>
+                    </div>
+                    <span class="skill-badge">Research</span>
+                </article>
+            </div>
+
+            <!-- Smooth Marquee Ribbon -->
+            <div class="tech-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>Python</span><i>✦</i>
+                    <span>LangChain</span><i>✦</i>
+                    <span>LangGraph</span><i>✦</i>
+                    <span>FastAPI</span><i>✦</i>
+                    <span>Gemini API</span><i>✦</i>
+                    <span>AI Agents</span><i>✦</i>
+                    <span>MCP</span><i>✦</i>
+                    <span>Gradio</span><i>✦</i>
+                    <span>Pytest</span><i>✦</i>
+                    <span>ViaSocket</span><i>✦</i>
+                    <span>Java</span><i>✦</i>
+                    <span>SQL</span><i>✦</i>
+                    <span>Git &amp; GitHub</span><i>✦</i>
+                    <span>Overleaf</span><i>✦</i>
+                    <span>Python</span><i>✦</i>
+                    <span>LangChain</span><i>✦</i>
+                    <span>LangGraph</span><i>✦</i>
+                    <span>FastAPI</span><i>✦</i>
+                    <span>Gemini API</span><i>✦</i>
+                    <span>AI Agents</span><i>✦</i>
+                    <span>MCP</span><i>✦</i>
+                    <span>Gradio</span><i>✦</i>
+                    <span>Pytest</span><i>✦</i>
+                    <span>ViaSocket</span><i>✦</i>
+                    <span>Java</span><i>✦</i>
+                    <span>SQL</span><i>✦</i>
+                    <span>Git &amp; GitHub</span><i>✦</i>
+                    <span>Overleaf</span><i>✦</i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 4. PROJECTS (FROM RESUME) ================= -->
+    <section class="section projects-section" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-kicker kicker-violet">
+                        <span class="kicker-num">03</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-label">Selected Work</span>
+                    </div>
+                    <h2 class="section-title">
+                        <em>Projects.</em>
+                    </h2>
+                </div>
+                <p class="section-subtitle">
+                    AI-powered applications, multi-agent architectures, and intelligent workflow
+                    automation built to solve real-world problems.
+                </p>
+            </div>
+
+            <div class="projects-stack">
+                <!-- PROJECT 1: AI MULTI-AGENT SOFTWARE TESTING SYSTEM (UI LEFT · TEXT RIGHT) -->
+                <article class="project-showcase proj-theme-teal tilt-card proj-reveal-left"
+                         data-project-id="multi-agent-testing" tabindex="0" role="button"
+                         aria-label="Open AI Multi-Agent Software Testing System details and README">
+                    <div class="project-visual visual-live-testing">
+                        <span class="proj-badge">★ FEATURED · MULTI-AGENT AI</span>
+
+                        <!-- Live Animated Multi-Agent Pipeline UI -->
+                        <div class="live-ui-window win-testing" aria-hidden="true">
+                            <div class="lui-bar">
+                                <span class="lui-dots"><i></i><i></i><i></i></span>
+                                <span class="lui-title">multi-agent-qa · LangGraph</span>
+                                <span class="lui-live"><b></b>RUNNING</span>
+                            </div>
+
+                            <div class="lui-agents">
+                                <div class="lui-agent a1">
+                                    <span class="la-ico">📋</span>
+                                    <strong>Req Analysis</strong>
+                                    <small>Parsed 12 specs</small>
+                                </div>
+                                <div class="lui-flow"><span></span></div>
+                                <div class="lui-agent a2">
+                                    <span class="la-ico">🧪</span>
+                                    <strong>Test Gen</strong>
+                                    <small>18 Pytest cases</small>
+                                </div>
+                                <div class="lui-flow"><span></span></div>
+                                <div class="lui-agent a3">
+                                    <span class="la-ico">⚡</span>
+                                    <strong>Runner</strong>
+                                    <small>Executing suite</small>
+                                </div>
+                                <div class="lui-flow"><span></span></div>
+                                <div class="lui-agent a4">
+                                    <span class="la-ico">🔍</span>
+                                    <strong>Bug Triage</strong>
+                                    <small>Gemini report</small>
+                                </div>
+                            </div>
+
+                            <div class="lui-terminal">
+                                <div class="lt-row ok"><span>✓</span> test_auth_jwt_flow() <b>42ms</b></div>
+                                <div class="lt-row ok"><span>✓</span> test_cart_quantity_sync() <b>58ms</b></div>
+                                <div class="lt-row warn"><span>!</span> test_discount_bounds() <b>BUG FOUND</b></div>
+                            </div>
+
+                            <div class="lui-progress"><i></i></div>
+                        </div>
+
+                        <span class="proj-hover-hint">⤢ Open Details &amp; README</span>
+                    </div>
+
+                    <div class="project-body">
+                        <span class="proj-category">01 · MULTI-AGENT AI SYSTEM</span>
+                        <h3>AI Multi-Agent <em>Software Testing System</em></h3>
+                        <ul class="proj-bullets">
+                            <li>Developing a multi-agent AI system to automate software testing, test case generation, and bug detection.</li>
+                            <li>Designed specialized AI agents for requirement analysis, test case generation, test execution, and failure analysis.</li>
+                            <li>Implemented <strong>LangGraph</strong> workflows to coordinate agents, manage execution states, and handle conditional testing flows.</li>
+                            <li>Integrated <strong>Pytest</strong> and <strong>Gemini API</strong> to execute tests, analyze failures, and generate structured reports.</li>
+                        </ul>
+                        <div class="tech-pills">
+                            <span>Python</span>
+                            <span>LangChain</span>
+                            <span>LangGraph</span>
+                            <span>Gemini API</span>
+                            <span>FastAPI</span>
+                            <span>Pytest</span>
+                        </div>
+                        <div class="proj-card-actions">
+                            <button type="button" class="proj-action-btn" data-open-tab="gallery">UI Preview ↗</button>
+                            <button type="button" class="proj-action-btn btn-readme" data-open-tab="readme">Read README.md</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 2: AI PLACEMENT AUTOMATION SYSTEM (TEXT LEFT · UI RIGHT) -->
+                <article class="project-showcase proj-reverse proj-theme-violet tilt-card proj-reveal-right"
+                         data-project-id="placement-automation" tabindex="0" role="button"
+                         aria-label="Open AI Placement Automation System details and README">
+                    <div class="project-visual visual-live-placement">
+                        <span class="proj-badge">02 · WORKFLOW AUTOMATION</span>
+
+                        <!-- Live Animated Recruitment Automation Canvas -->
+                        <div class="live-ui-window win-placement" aria-hidden="true">
+                            <div class="lui-bar">
+                                <span class="lui-dots"><i></i><i></i><i></i></span>
+                                <span class="lui-title">placement-pipeline · MCP + ViaSocket</span>
+                                <span class="lui-live green"><b></b>SYNCED</span>
+                            </div>
+
+                            <div class="pl-track">
+                                <div class="pl-node n1">
+                                    <span>📝</span>
+                                    <div><strong>Google Forms</strong><small>Student Registration</small></div>
+                                    <em>Trigger</em>
+                                </div>
+                                <div class="pl-connector"><i></i></div>
+                                <div class="pl-node n2">
+                                    <span>📊</span>
+                                    <div><strong>Google Sheets</strong><small>Candidate Database</small></div>
+                                    <em>Synced</em>
+                                </div>
+                                <div class="pl-connector"><i></i></div>
+                                <div class="pl-node n3 highlight">
+                                    <span>🤖</span>
+                                    <div><strong>AI Screening Agent</strong><small>MCP · ViaSocket Rules</small></div>
+                                    <em>Active</em>
+                                </div>
+                                <div class="pl-connector"><i></i></div>
+                                <div class="pl-node n4">
+                                    <span>📧</span>
+                                    <div><strong>Gmail Automation</strong><small>Instant Drive Updates</small></div>
+                                    <em>Sent</em>
+                                </div>
+                            </div>
+
+                            <div class="pl-stats">
+                                <div><b>428</b><span>Eligible</span></div>
+                                <div><b>1,240</b><span>Emails Sent</span></div>
+                                <div><b>0</b><span>Manual Steps</span></div>
+                            </div>
+                        </div>
+
+                        <span class="proj-hover-hint">⤢ Open Details &amp; README</span>
+                    </div>
+
+                    <div class="project-body">
+                        <span class="proj-category">02 · AI AUTOMATION &amp; INTEGRATIONS</span>
+                        <h3>AI Placement <em>Automation System</em></h3>
+                        <ul class="proj-bullets">
+                            <li>Built an AI-powered automation system streamlining student registration, eligibility screening, and placement communication.</li>
+                            <li>Integrated Google Forms, Google Sheets, and Gmail to manage data and automate notifications.</li>
+                            <li>Reduced manual administrative effort and improved recruitment coordination via workflow automation.</li>
+                        </ul>
+                        <div class="tech-pills">
+                            <span>Python</span>
+                            <span>AI Agents</span>
+                            <span>MCP</span>
+                            <span>ViaSocket</span>
+                            <span>Google Workspace APIs</span>
+                        </div>
+                        <div class="proj-card-actions">
+                            <button type="button" class="proj-action-btn" data-open-tab="gallery">UI Preview ↗</button>
+                            <button type="button" class="proj-action-btn btn-readme" data-open-tab="readme">Read README.md</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 3: ISL CONVERTER (UI LEFT · TEXT RIGHT) -->
+                <article class="project-showcase proj-theme-indigo tilt-card proj-reveal-left"
+                         data-project-id="isl-converter" tabindex="0" role="button"
+                         aria-label="Open ISL Converter UI preview and README">
+                    <div class="project-visual visual-isl has-preview">
+                        <span class="proj-badge">03 · AVDHARAN 2026 · 2 IMAGES</span>
+                        <div class="framed-media">
+                            <img th:src="@{/images/projects/isl-app-live.jpg}"
+                                 alt="ISL Sign Language Interpreter live Gradio interface"
+                                 class="proj-preview-img"
+                                 loading="lazy">
+                        </div>
+                        <span class="proj-hover-hint">⤢ View 2 Images &amp; README</span>
+                    </div>
+
+                    <div class="project-body">
+                        <span class="proj-category">03 · MULTIMODAL GENERATIVE AI</span>
+                        <h3>ISL <em>Converter</em></h3>
+                        <ul class="proj-bullets">
+                            <li>Developed an AI-powered Indian Sign Language video interpretation application.</li>
+                            <li>Integrated a <strong>Gradio</strong> UI with a <strong>FastAPI / Uvicorn</strong> backend API to process uploaded videos and return interpretations.</li>
+                            <li>Integrated Google's <strong>Gemini API</strong> for multimodal AI-based sign language interpretation; presented at <strong>AVDHARAN 2026</strong>.</li>
+                        </ul>
+                        <div class="tech-pills">
+                            <span>Python</span>
+                            <span>Gradio</span>
+                            <span>FastAPI</span>
+                            <span>Gemini API</span>
+                            <span>Uvicorn</span>
+                        </div>
+                        <div class="proj-card-actions">
+                            <button type="button" class="proj-action-btn" data-open-tab="gallery">2 Images ↗</button>
+                            <button type="button" class="proj-action-btn btn-readme" data-open-tab="readme">Read README.md</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 4: FOODIEHUB (TEXT LEFT · UI RIGHT) -->
+                <article class="project-showcase proj-reverse proj-theme-coral tilt-card proj-reveal-right"
+                         data-project-id="foodiehub" tabindex="0" role="button"
+                         aria-label="Open FoodieHub UI gallery and README">
+                    <div class="project-visual visual-foodie has-preview">
+                        <span class="proj-badge">04 · FULL-STACK · 3 UI SCREENS</span>
+                        <div class="framed-media">
+                            <img th:src="@{/images/projects/foodiehub-home.jpg}"
+                                 alt="FoodieHub home page UI preview"
+                                 class="proj-preview-img"
+                                 loading="lazy">
+                        </div>
+                        <span class="proj-hover-hint">⤢ View 3 Screens &amp; README</span>
+                    </div>
+
+                    <div class="project-body">
+                        <span class="proj-category">04 · FULL-STACK JAVA &amp; SPRING BOOT</span>
+                        <h3>FoodieHub <em>Platform</em></h3>
+                        <ul class="proj-bullets">
+                            <li>Full-stack pure-vegetarian food ordering platform with <strong>Customer, Restaurant Owner &amp; Admin</strong> role-based access via Spring Security &amp; JWT.</li>
+                            <li>Features restaurant &amp; menu management, shopping cart, live order tracking, and an <strong>OpenAI chatbot</strong>.</li>
+                            <li>Integrated <strong>Razorpay payment gateway</strong> and real-time order updates via <strong>WhatsApp Cloud API</strong>.</li>
+                        </ul>
+                        <div class="tech-pills">
+                            <span>Java 23</span>
+                            <span>Spring Boot</span>
+                            <span>JWT</span>
+                            <span>Thymeleaf</span>
+                            <span>MySQL</span>
+                            <span>Razorpay</span>
+                            <span>WhatsApp API</span>
+                        </div>
+                        <div class="proj-card-actions">
+                            <button type="button" class="proj-action-btn" data-open-tab="gallery">3 UI Screens ↗</button>
+                            <button type="button" class="proj-action-btn btn-readme" data-open-tab="readme">Read README.md</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 5. EXTRACURRICULAR & VOLUNTEERING ================= -->
+    <section class="section community-section" id="volunteering">
+        <div class="container">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-kicker kicker-blue">
+                        <span class="kicker-num">04</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-label">Community &amp; Volunteering</span>
+                    </div>
+                    <h2 class="section-title">
+                        Learn. Share. <em>Grow together.</em>
+                    </h2>
+                </div>
+                <p class="section-subtitle">
+                    Giving back through community volunteering, placement-drive coordination,
+                    and collaborative tech events.
+                </p>
+            </div>
+
+            <div class="community-grid">
+                <!-- CNCF / Cloud Native Indore Card -->
+                <article class="community-card card-blue reveal">
+                    <button type="button" class="community-media lightbox-trigger"
+                            data-lightbox-src="/images/community/cncf-volunteer.jpg"
+                            data-lightbox-title="CNCF Global Community · Cloud Native Indore"
+                            data-lightbox-desc="CNCF Community Volunteer — Participated in community volunteering and coordination activities with Cloud Native Indore (#CNCFIndore).">
+                        <img th:src="@{/images/community/cncf-volunteer.jpg}"
+                             alt="Soniya Agrawal CNCF Volunteer badge for Cloud Native Indore"
+                             class="community-img contain-img"
+                             loading="lazy">
+                        <span class="zoom-hint">⤢ View full badge</span>
+                    </button>
+
+                    <div class="community-content">
+                        <div class="comm-tags">
+                            <span class="comm-pill pill-blue">CNCF Global Community</span>
+                            <span class="comm-pill pill-teal">Cloud Native Indore</span>
+                        </div>
+                        <h3>CNCF Community Volunteer</h3>
+                        <p>
+                            Participated in community volunteering and coordination activities with
+                            <strong>Cloud Native Indore (CNCF chapter)</strong> — supporting open-source
+                            and cloud-native learning events.
+                        </p>
+                        <ul class="comm-highlights">
+                            <li>Community volunteering &amp; event coordination</li>
+                            <li>Supporting attendee experience &amp; smooth sessions</li>
+                            <li>Promoting cloud-native &amp; open-source learning</li>
+                        </ul>
+                        <div class="comm-hashtags">#CNCFIndore · #CloudNativeIndore · #CNCF</div>
+                    </div>
+                </article>
+
+                <!-- PyData Community Indore / MANIT Bhopal Team Card -->
+                <article class="community-card card-coral reveal">
+                    <button type="button" class="community-media lightbox-trigger"
+                            data-lightbox-src="/images/community/manit-bhopal-team.jpg"
+                            data-lightbox-title="PyData &amp; Tech Community Team at MANIT Bhopal"
+                            data-lightbox-desc="Contributed to community event organization and team coordination with fellow volunteers at Maulana Azad National Institute of Technology (MANIT), Bhopal.">
+                        <img th:src="@{/images/community/manit-bhopal-team.jpg}"
+                             alt="Soniya Agrawal with the tech community team at MANIT Bhopal"
+                             class="community-img cover-top"
+                             loading="lazy">
+                        <span class="zoom-hint">⤢ View full photo</span>
+                    </button>
+
+                    <div class="community-content">
+                        <div class="comm-tags">
+                            <span class="comm-pill pill-coral">PyData Indore</span>
+                            <span class="comm-pill pill-gold">MANIT Bhopal</span>
+                        </div>
+                        <h3>PyData Community Indore</h3>
+                        <p>
+                            Contributed to community event organization and team coordination alongside
+                            energetic volunteers and organizers across tech events including
+                            <strong>MANIT Bhopal</strong>.
+                        </p>
+                        <ul class="comm-highlights">
+                            <li>Community event organization &amp; logistics</li>
+                            <li>Cross-team coordination &amp; on-ground execution</li>
+                            <li>Active collaboration across regional tech communities</li>
+                        </ul>
+                        <div class="comm-hashtags">#PyDataIndore · #TechCommunity · #Volunteering</div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 3rd Resume Extracurricular: Campus Placement Volunteer -->
+            <div class="campus-vol-banner reveal">
+                <div class="cv-icon">🎓</div>
+                <div class="cv-text">
+                    <span class="comm-pill pill-teal">SVVV Campus</span>
+                    <h3>Campus Placement Volunteer</h3>
+                    <p>
+                        Supported placement-drive coordination and event management — assisting
+                        students, recruiters, and faculty for smooth campus recruitment operations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 6. CERTIFICATIONS & ACHIEVEMENTS (FROM RESUME) ================= -->
+    <section class="section certs-section" id="certifications">
+        <div class="container">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-kicker kicker-amber">
+                        <span class="kicker-num">05</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-label">Certifications &amp; Awards</span>
+                    </div>
+                    <h2 class="section-title">
+                        Verified <em>achievements.</em>
+                    </h2>
+                </div>
+                <p class="section-subtitle">
+                    Click any certificate to inspect it in full resolution.
+                </p>
+            </div>
+
+            <div class="certs-grid">
+                <!-- CERT 1: NPTEL Cloud Computing -->
+                <article class="cert-card reveal">
+                    <button type="button" class="cert-media lightbox-trigger"
+                            data-lightbox-src="/images/certificates/nptel-cloud-computing.jpg"
+                            data-lightbox-title="Cloud Computing (Elite + Silver Distinction) — NPTEL"
+                            data-lightbox-desc="IIT Kharagpur · Jan–Apr 2026 (12-week course) · Consolidated Score: 75% (Assignments 25/25, Proctored Exam 50.27/75) · 33,345 certified · Roll No: NPTEL26CS55S1056400322">
+                        <img th:src="@{/images/certificates/nptel-cloud-computing.jpg}"
+                             alt="NPTEL Cloud Computing Elite Silver Certificate awarded to Soniya Agrawal"
+                             loading="lazy">
+                        <span class="cert-zoom">⤢ Inspect</span>
+                    </button>
+                    <div class="cert-body">
+                        <div class="cert-top-row">
+                            <span class="cert-tier tier-silver">ELITE + SILVER</span>
+                            <span class="cert-score">75%</span>
+                        </div>
+                        <h3>Cloud Computing</h3>
+                        <p class="cert-issuer">NPTEL · IIT Kharagpur · 12 Weeks</p>
+                        <div class="cert-meta">
+                            <span>Jan–Apr 2026</span>
+                            <span>Assignments 25/25</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CERT 2: NPTEL Human Behavior -->
+                <article class="cert-card reveal">
+                    <button type="button" class="cert-media lightbox-trigger"
+                            data-lightbox-src="/images/certificates/nptel-human-behaviour.png"
+                            data-lightbox-title="Human Behavior (Elite) — NPTEL"
+                            data-lightbox-desc="IIT Guwahati · Feb–Apr 2025 (8-week course) · Consolidated Score: 69% (Assignments 25/25, Proctored Exam 43.5/75) · 3,345 certified · Roll No: NPTEL25HS91S447201542">
+                        <img th:src="@{/images/certificates/nptel-human-behaviour.png}"
+                             alt="NPTEL Human Behaviour Elite Certificate awarded to Soniya Agrawal"
+                             loading="lazy">
+                        <span class="cert-zoom">⤢ Inspect</span>
+                    </button>
+                    <div class="cert-body">
+                        <div class="cert-top-row">
+                            <span class="cert-tier tier-elite">ELITE</span>
+                            <span class="cert-score">69%</span>
+                        </div>
+                        <h3>Human Behavior</h3>
+                        <p class="cert-issuer">NPTEL · IIT Guwahati · 8 Weeks</p>
+                        <div class="cert-meta">
+                            <span>Feb–Apr 2025</span>
+                            <span>Assignments 25/25</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CERT 3: AVDHARAN 2026 -->
+                <article class="cert-card reveal">
+                    <button type="button" class="cert-media lightbox-trigger"
+                            data-lightbox-src="/images/certificates/avdharan-2026.jpg"
+                            data-lightbox-title="Research Paper Presentation — AVDHARAN 2026 (ICTDTS3F)"
+                            data-lightbox-desc="Presented paper titled 'AI-Based Indian Sign Language Video Interpretation Using Multimodal Generative AI' at SVVV Indore on November 27–28, 2026.">
+                        <img th:src="@{/images/certificates/avdharan-2026.jpg}"
+                             alt="AVDHARAN 2026 International Conference Certificate of Participation for Soniya Agrawal"
+                             loading="lazy">
+                        <span class="cert-zoom">⤢ Inspect</span>
+                    </button>
+                    <div class="cert-body">
+                        <div class="cert-top-row">
+                            <span class="cert-tier tier-gold">PAPER PRESENTER</span>
+                            <span class="cert-score">INT'L CONF</span>
+                        </div>
+                        <h3>AVDHARAN 2026 (ICTDTS3F)</h3>
+                        <p class="cert-issuer">SVVV Indore · Nov 27–28, 2026</p>
+                        <div class="cert-meta">
+                            <span>Multimodal GenAI</span>
+                            <span>ISL Converter</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Additional Certification & Achievement from Resume -->
+            <div class="milestones-strip reveal">
+                <div class="milestone-item">
+                    <span class="milestone-icon">🤖</span>
+                    <div>
+                        <h4>AI Agents, MCP, AI Automation Workshop – Walkover</h4>
+                        <p>Certificate of Completion</p>
+                    </div>
+                </div>
+                <div class="milestone-item">
+                    <span class="milestone-icon">🥈</span>
+                    <div>
+                        <h4>2nd Position — Science Club Presentation Competition</h4>
+                        <p>Presented on “Life of Great Scientists”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 7. CONTACT SECTION ================= -->
+    <section class="section contact-section" id="contact">
+        <div class="contact-shape shape-a" aria-hidden="true"></div>
+        <div class="contact-shape shape-b" aria-hidden="true"></div>
+
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-copy reveal">
+                    <div class="section-kicker kicker-light">
+                        <span class="kicker-num">06</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-label">Get in Touch</span>
+                    </div>
+
+                    <h2>
+                        Let's create something <em>amazing.</em>
+                    </h2>
+
+                    <p>
+                        Have an internship or software/AI opportunity, a collaboration idea, or just
+                        want to talk about Python, AI Agents, MCP, or tech communities? Drop me a
+                        message — I'd love to connect!
+                    </p>
+
+                    <div class="contact-cards">
+                        <a class="contact-chip" th:href="'mailto:' + ${email}">
+                            <span class="cc-icon">✉️</span>
+                            <div>
+                                <small>EMAIL ME</small>
+                                <strong th:text="${email}">soniyaagrawal753@gmail.com</strong>
+                            </div>
+                        </a>
+
+                        <a class="contact-chip" th:href="'tel:' + ${#strings.replace(phone, '-', '')}">
+                            <span class="cc-icon">📞</span>
+                            <div>
+                                <small>CALL / WHATSAPP</small>
+                                <strong th:text="${phone}">+91-7611105594</strong>
+                            </div>
+                        </a>
+
+                        <div class="contact-chip">
+                            <span class="cc-icon">📍</span>
+                            <div>
+                                <small>LOCATION</small>
+                                <strong th:text="${location} + ' · Available Worldwide'">Indore, MP · Available Worldwide</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-socials">
+                        <a href="https://github.com/soniyaagrawal753" target="_blank" rel="noopener noreferrer" class="magnetic">
+                            GitHub ↗
+                        </a>
+                        <a href="https://linkedin.com/in/soniya-agrawal" target="_blank" rel="noopener noreferrer" class="magnetic">
+                            LinkedIn ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SPRING BOOT CONTACT FORM -->
+                <div class="contact-form-card reveal">
+                    <h3>Send a message ✨</h3>
+
+                    <div th:if="${notice}"
+                         class="contact-notice"
+                         th:classappend="${noticeType == 'error'} ? ' notice-error' : ' notice-success'"
+                         th:text="${notice}"
+                         role="alert">
+                    </div>
+
+                    <form th:action="@{/contact}" method="post" class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your name</label>
+                            <input id="contactName" type="text" name="name" maxlength="100"
+                                   placeholder="How should I call you?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email address</label>
+                            <input id="contactEmail" type="email" name="email" maxlength="150"
+                                   placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="contactMessage">Your message</label>
+                                <span class="char-count" id="charCount">0 / 2000</span>
+                            </div>
+                            <textarea id="contactMessage" name="message" rows="4" maxlength="2000"
+                                      placeholder="Tell me about your idea, opportunity, or say hello!" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit magnetic" id="submitBtn">
+                            <span>Send Message</span>
+                            <span aria-hidden="true">↗</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <a class="brand brand-footer" href="#home">
+            <span class="brand-avatar-wrap">
+                <img th:src="@{/images/soniya-profile.jpg}"
+                     alt="Soniya Agrawal profile picture"
+                     class="brand-avatar">
+            </span>
+            <span class="brand-name" th:text="${name}">Soniya Agrawal</span>
+        </a>
+        <p>Designed with curiosity, warmth &amp; intelligent code.</p>
+        <span>© <span id="currentYear">2026</span> <span th:text="${#strings.toUpperCase(name)}">SONIYA AGRAWAL</span></span>
+    </div>
+</footer>
+
+<!-- ================= PROJECT DETAILS MODAL (GALLERY + README) ================= -->
+<div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pmTitle">
+    <div class="pm-backdrop" id="pmBackdrop"></div>
+    <div class="pm-dialog">
+        <button type="button" class="pm-close" id="pmClose" aria-label="Close project details">×</button>
+
+        <div class="pm-header">
+            <div>
+                <span class="pm-category" id="pmCategory"></span>
+                <h2 id="pmTitle"></h2>
+                <p id="pmSubtitle"></p>
+                <div class="tech-pills pm-tags" id="pmTags"></div>
+            </div>
+            <a id="pmGithub" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline pm-gh-btn">
+                View on GitHub ↗
+            </a>
+        </div>
+
+        <div class="pm-tabs" role="tablist" aria-label="Project details tabs">
+            <button type="button" class="pm-tab active" data-tab="gallery" role="tab" aria-selected="true">
+                🖼️ UI Gallery
+            </button>
+            <button type="button" class="pm-tab" data-tab="readme" role="tab" aria-selected="false">
+                📄 README.md
+            </button>
+        </div>
+
+        <div class="pm-body">
+            <!-- Gallery Panel -->
+            <div class="pm-panel" id="pmPanelGallery" role="tabpanel">
+                <div class="pm-stage">
+                    <button type="button" class="pm-nav pm-prev" id="pmPrev" aria-label="Previous screenshot">‹</button>
+                    <img id="pmSlideImg" src="" alt="">
+                    <button type="button" class="pm-nav pm-next" id="pmNext" aria-label="Next screenshot">›</button>
+                    <span class="pm-counter" id="pmSlideCounter">1 / 1</span>
+                </div>
+                <p class="pm-caption" id="pmSlideCaption"></p>
+                <div class="pm-thumbs" id="pmThumbs"></div>
+            </div>
+
+            <!-- README Panel -->
+            <div class="pm-panel" id="pmPanelReadme" role="tabpanel" hidden>
+                <div id="pmReadmeBody"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= LIGHTBOX MODAL ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button>
+        <div class="lightbox-img-wrap">
+            <img id="lightboxImg" src="" alt="">
+        </div>
+        <div class="lightbox-caption">
+            <h3 id="lightboxTitle"></h3>
+            <p id="lightboxDesc"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/animations.js}"></script>
+<script th:src="@{/js/avatar.js}"></script>
+<script th:src="@{/js/projects.js}"></script>
+
+</body>
+</html>
